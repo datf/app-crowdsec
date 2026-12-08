@@ -25,7 +25,7 @@
       "customType": "regex",
       "managerFilePatterns": ["//Dockerfile$/"],
       "matchStrings": [
-        "ARG CROWDSEC_VERSION=[\"']?(?<currentValue>v?[\\d.]+)[\"']?"
+        "ENV CROWDSEC_VERSION=[\"']?(?<currentValue>v?[\\d.]+)[\"']?"
       ],
       "depNameTemplate": "crowdsecurity/crowdsec",
       "datasourceTemplate": "github-releases",
