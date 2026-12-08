@@ -97,9 +97,9 @@ fi
 for pdir in "/etc/crowdsec/patterns" "/usr/share/crowdsec/patterns"; do
     if [[ -d "${pdir}" ]]; then
         bashio::log.debug "Prestaging grok patterns from ${pdir} to ${config_dir}/patterns"
-        cp -r -u "${pdir}/." "${config_dir}/patterns/" 2>/dev/null \
-            || cp -r -n "${pdir}/." "${config_dir}/patterns/" 2>/dev/null \
-            || cp -r "${pdir}/"* "${config_dir}/patterns/" 2>/dev/null \
+        cp -R -u "${pdir}/." "${config_dir}/patterns/" 2>/dev/null \
+            || cp -R -n "${pdir}/." "${config_dir}/patterns/" 2>/dev/null \
+            || cp -R "${pdir}/"* "${config_dir}/patterns/" 2>/dev/null \
             || true
     fi
 done
@@ -107,9 +107,9 @@ done
 for ndir in "/etc/crowdsec/notifications" "/usr/share/crowdsec/notifications"; do
     if [[ -d "${ndir}" ]]; then
         bashio::log.debug "Prestaging notifications from ${ndir} to ${config_dir}/notifications"
-        cp -r -u "${ndir}/." "${config_dir}/notifications/" 2>/dev/null \
-            || cp -r -n "${ndir}/." "${config_dir}/notifications/" 2>/dev/null \
-            || cp -r "${ndir}/"* "${config_dir}/notifications/" 2>/dev/null \
+        cp -R -u "${ndir}/." "${config_dir}/notifications/" 2>/dev/null \
+            || cp -R -n "${ndir}/." "${config_dir}/notifications/" 2>/dev/null \
+            || cp -R "${ndir}/"* "${config_dir}/notifications/" 2>/dev/null \
             || true
     fi
 done
@@ -122,7 +122,7 @@ for ddir in "/var/lib/crowdsec/data" "/usr/share/crowdsec/data"; do
             [[ "${fname}" == crowdsec.db* ]] && continue
             if [[ ! -e "${data_dir}/${fname}" ]]; then
                 bashio::log.debug "Prestaging data file ${fname} to ${data_dir}"
-                cp -r "${src}" "${data_dir}/${fname}" 2>/dev/null || true
+                cp -R "${src}" "${data_dir}/${fname}" 2>/dev/null || true
             fi
         done
     fi
