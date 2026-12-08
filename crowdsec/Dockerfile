@@ -9,7 +9,7 @@ ENV LANG=C.UTF-8
 ENV DEBIAN_FRONTEND=noninteractive
 ENV DEBCONF_NOWARNINGS="yes"
 
-ENV CROWDSEC_VERSION=1.8.2
+ENV CROWDSEC_VERSION=1.8.3
 
 # hadolint ignore=DL3008,DL3015
 RUN apt-get update && apt-get install -y -q --install-recommends --no-install-suggests \
